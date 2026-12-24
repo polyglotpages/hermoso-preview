@@ -126,8 +126,10 @@ header{position:sticky;top:0;z-index:20;background:var(--header-bg);border-botto
 .hero .lead{animation:rise .9s var(--ease) .12s both}
 .hero .cta-row{animation:rise .9s var(--ease) .24s both}
 .hero .hero-meta{animation:rise .9s var(--ease) .36s both}
-.fig-main{animation:riseImg 1.1s var(--ease) .15s both}
-.fig-sub{animation:riseImg 1.1s var(--ease) .4s both}
+/* backwards, not both: a forwards fill would keep the final keyframe transform
+   on the figures and override the scroll-parallax transform set inline */
+.fig-main{animation:riseImg 1.1s var(--ease) .15s backwards}
+.fig-sub{animation:riseImg 1.1s var(--ease) .4s backwards}
 
 /* marquee strip */
 .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;overflow:hidden;background:var(--surface);transition:background-color .45s var(--ease),border-color .45s var(--ease)}
@@ -687,6 +689,7 @@ footer .foot-note{flex-basis:100%}
       });
       ticking = false;
     }
+    update();
     window.addEventListener('scroll', function(){
       if (!ticking) { ticking = true; requestAnimationFrame(update); }
     }, { passive: true });
