@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>HERMOSO｜飾品・耳環・戒指・項鍊・奧剛石・手作（預覽版）</title>
+<meta name="description" content="HERMOSO 台北手作飾品預覽一頁式網站：耳環、戒指、項鍊、奧剛石與婚禮小物。美不分性別，小預算也能有質感。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f4f1; --surface:#fdfcf9; --ink:#241f1b; --muted:#6f655c;
+  --line:#ddd5cb; --accent:#9c5843; --accent-ink:#7e4331; --sage:#67735f;
+  --btn:#241f1b; --btn-ink:#f7f3ec; --chip:#ece7de; --strip:#241f1b; --strip-ink:#f5f4f1;
+  --serif:"Noto Serif TC",serif; --latin:"Cormorant Garamond","Noto Serif TC",serif;
+  --ease:cubic-bezier(.22,.61,.21,1);
+  --sans:"Noto Sans TC",-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+}
+[data-theme="dark"]{
+  --bg:#1d1a17; --surface:#26221e; --ink:#efe8dd; --muted:#b3a696;
+  --line:#453c33; --accent:#d29a82; --accent-ink:#e0b09a; --sage:#a9b79d;
+  --btn:#efe8dd; --btn-ink:#241f1b; --chip:#332d27; --strip:#efe8dd; --strip-ink:#241f1b;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+  line-height:1.75;font-size:16px;-webkit-font-smoothing:antialiased;
+  transition:background-color .45s var(--ease),color .45s var(--ease);
+  padding-bottom:calc(72px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));}
+@media(min-width:760px){body{padding-bottom:0}}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.preview-strip{background:var(--strip);color:var(--strip-ink);text-align:center;transition:background-color .45s var(--ease),color .45s var(--ease);
+  font-size:.82rem;letter-spacing:.06em;padding:9px 16px}
+.preview-strip b{font-weight:700}
+nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 0}
+.logo{font-family:var(--latin);font-size:1.55rem;font-weight:600;letter-spacing:.34em;text-decoration:none}
+.logo small{display:block;font-family:var(--sans);font-size:.66rem;letter-spacing:.42em;color:var(--muted);margin-top:1px}
+.nav-right{display:flex;align-items:center;gap:10px}
+.nav-links{display:none;gap:26px;margin-right:8px}
+.nav-links a{text-decoration:none;font-size:.92rem;color:var(--muted);padding:8px 2px;min-height:36px;display:inline-flex;align-items:center}
+.nav-links a:hover{color:var(--ink)}
+@media(min-width:820px){.nav-links{display:flex}}
+.theme-btn{min-height:42px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);font-family:var(--sans);font-size:.9rem;font-weight:700;cursor:pointer;
+  transition:transform .3s var(--ease),background-color .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease)}
+.theme-btn:hover{transform:translateY(-2px)}
+.hero{position:relative;padding:40px 0 68px;text-align:center;overflow:hidden}
+.hoop{width:118px;height:118px;margin:0 auto 6px;display:block;animation:sway 7s ease-in-out infinite;transform-origin:50% 0}
+@keyframes sway{0%,100%{transform:rotate(-3.5deg)}50%{transform:rotate(3.5deg)}}
+.hero h1{font-family:var(--latin);font-weight:600;font-size:clamp(3rem,11vw,6.2rem);
+  letter-spacing:.22em;margin:0 0 0 .22em;line-height:1.05}
+.hero .meaning{font-family:var(--latin);font-style:italic;color:var(--accent-ink);
+  font-size:clamp(1.05rem,3.4vw,1.35rem);margin:14px 0 0;letter-spacing:.04em}
+.hero h2{font-family:var(--serif);font-weight:700;font-size:clamp(1.45rem,5.2vw,2.3rem);
+  line-height:1.5;margin:26px auto 0;max-width:19em}
+.hero p.lede{color:var(--muted);max-width:34em;margin:18px auto 0}
+.cats{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:30px auto 0;max-width:560px}
+.cats span{border:1px solid var(--line);border-radius:999px;padding:6px 16px;font-size:.88rem;background:var(--surface)}
+.cta-row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;
+  padding:12px 30px;border-radius:999px;text-decoration:none;font-weight:700;font-size:.98rem;
+  border:1px solid var(--btn);transition:transform .3s var(--ease),background-color .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease),opacity .3s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.btn.solid{background:var(--btn);color:var(--btn-ink)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.hero-note{margin-top:18px;font-size:.86rem;color:var(--muted)}
+section{padding:64px 0}
+.sec-head{max-width:640px;margin-bottom:40px}
+.sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.sec-head h2{font-family:var(--serif);font-size:clamp(1.7rem,5vw,2.4rem);font-weight:700;margin:0;line-height:1.4}
+.sec-head p{color:var(--muted);margin:14px 0 0}
+.rule{width:44px;height:1px;background:var(--accent);margin:0 0 22px}
+.center .rule{margin-left:auto;margin-right:auto}
+.services{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line);transition:background-color .45s var(--ease),border-color .45s var(--ease)}
+.svc-grid{display:grid;gap:22px}
+@media(min-width:820px){.svc-grid{grid-template-columns:1fr 1fr}}
+.svc{border:1px solid var(--line);border-radius:20px;padding:32px 30px;background:var(--bg);
+  display:flex;flex-direction:column;transition:transform .45s var(--ease),box-shadow .45s var(--ease),background-color .45s var(--ease),border-color .45s var(--ease)}
+.svc:hover{transform:translateY(-6px);box-shadow:0 18px 38px rgba(36,31,27,.14)}
+.svc .mark{font-family:var(--latin);font-style:italic;color:var(--accent-ink);font-size:1.05rem}
+.svc h3{font-family:var(--serif);font-size:1.4rem;margin:8px 0 6px}
+.svc>p{color:var(--muted);margin:0 0 10px;font-size:.96rem}
+.svc ul{list-style:none;margin:0;padding:0}
+.svc li{padding:11px 0 11px 26px;position:relative;border-top:1px solid var(--line);font-size:.97rem}
+.svc li::before{content:"";position:absolute;left:2px;top:21px;width:9px;height:9px;border-radius:50%;
+  border:1.5px solid var(--accent)}
+.svc li span{color:var(--muted)}
+.svc .svc-cta{margin-top:auto;padding-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.svc .svc-cta a{display:inline-flex;align-items:center;min-height:44px;padding:9px 24px;border-radius:999px;
+  background:var(--btn);color:var(--btn-ink);text-decoration:none;font-weight:700;font-size:.94rem;
+  transition:transform .3s var(--ease),background-color .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease)}
+.svc .svc-cta a:hover{transform:translateY(-2px)}
+.svc .svc-cta a.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.carousel{max-width:560px;margin:0 auto}
+.car-viewport{overflow:hidden;border-radius:20px}
+.car-track{display:flex;transition:transform .7s var(--ease)}
+.slide{flex:0 0 100%;min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;
+  display:flex;flex-direction:column;height:100%;
+  transition:transform .45s var(--ease),box-shadow .45s var(--ease),background-color .45s var(--ease),border-color .45s var(--ease)}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 38px rgba(36,31,27,.14)}
+.embed-box{position:relative;height:540px;background:var(--chip);overflow:hidden}
+.embed-box iframe{position:absolute;inset:0;z-index:1;width:100%;height:100%;border:0;transition:transform .8s var(--ease)}
+.embed-fallback{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:10px;text-align:center;padding:32px;
+  background:var(--chip);transition:opacity .6s var(--ease),background-color .45s var(--ease)}
+.embed-box.embed-loaded .embed-fallback{opacity:0;pointer-events:none}
+.embed-fallback svg{width:104px;height:104px}
+.embed-fallback .flabel{font-family:var(--latin);font-style:italic;color:var(--accent-ink);font-size:1.02rem}
+.embed-fallback .fname{font-family:var(--serif);font-weight:700;font-size:1.18rem;line-height:1.45}
+.embed-fallback .fnote{color:var(--muted);font-size:.88rem;margin:0;max-width:24em;line-height:1.7}
+.card:hover .embed-box iframe{transform:scale(1.06)}
+.card-body{padding:22px 24px 26px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card-body h3{font-family:var(--serif);font-size:1.28rem;margin:0;line-height:1.45}
+.spec{color:var(--muted);font-size:.92rem;margin:0}
+.price{font-family:var(--serif);font-weight:700;font-size:1.12rem;color:var(--accent-ink);margin:8px 0 0}
+.price small{font-family:var(--sans);font-weight:400;font-size:.84rem;color:var(--muted)}
+.card-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:16px}
+.card-actions a{display:inline-flex;align-items:center;min-height:42px;padding:8px 20px;
+  border-radius:999px;text-decoration:none;font-size:.92rem;font-weight:700;border:1px solid var(--line)}
+.card-actions a.primary{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
+.car-controls{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:22px}
+.car-btn{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--surface);
+  color:var(--ink);font-size:1.15rem;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:transform .3s var(--ease),background-color .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease)}
+.car-btn:hover{transform:translateY(-2px)}
+.dots{display:flex;gap:8px}
+.dots button{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer;
+  transition:transform .3s var(--ease),background-color .3s var(--ease)}
+.dots button[aria-current="true"]{background:var(--accent);transform:scale(1.35)}
+.car-count{font-family:var(--latin);color:var(--muted);letter-spacing:.14em;font-size:.95rem;min-width:52px;text-align:center}
+.photo-note{margin-top:24px;font-size:.88rem;color:var(--muted);text-align:center}
+.brand{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line);transition:background-color .45s var(--ease),border-color .45s var(--ease)}
+.values{display:grid;gap:0}
+@media(min-width:760px){.values{grid-template-columns:repeat(3,1fr)}}
+.value{padding:28px 6px;border-top:1px solid var(--line)}
+@media(min-width:760px){.value{padding:8px 30px;border-top:0;border-left:1px solid var(--line)}
+  .value:first-child{border-left:0;padding-left:6px}}
+.value h3{font-family:var(--serif);font-size:1.2rem;margin:0 0 10px}
+.value p{color:var(--muted);margin:0;font-size:.96rem}
+.value .mark{font-family:var(--latin);font-style:italic;color:var(--accent-ink);font-size:1.05rem;display:block;margin-bottom:12px}
+.steps{display:grid;gap:18px}
+@media(min-width:760px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1020px){.steps{grid-template-columns:repeat(4,1fr)}}
+.step{border:1px solid var(--line);border-radius:18px;padding:26px;background:var(--surface);
+  transition:transform .45s var(--ease),box-shadow .45s var(--ease),background-color .45s var(--ease),border-color .45s var(--ease)}
+.step:hover{transform:translateY(-6px);box-shadow:0 18px 38px rgba(36,31,27,.14)}
+.step .n{font-family:var(--latin);font-size:2rem;color:var(--accent-ink);line-height:1}
+.step h3{font-family:var(--serif);margin:12px 0 8px;font-size:1.15rem}
+.step p{color:var(--muted);margin:0;font-size:.95rem}
+.step a{font-weight:700;color:var(--accent-ink);text-decoration:none;display:inline-flex;min-height:36px;align-items:center;margin-top:8px}
+.contact{background:var(--surface);border-top:1px solid var(--line);transition:background-color .45s var(--ease),border-color .45s var(--ease)}
+.contact-grid{display:grid;gap:36px}
+@media(min-width:820px){.contact-grid{grid-template-columns:1.1fr 1fr;align-items:start}}
+.info-list{list-style:none;margin:0;padding:0}
+.info-list li{display:flex;gap:18px;padding:14px 0;border-top:1px solid var(--line);font-size:.98rem}
+.info-list li:first-child{border-top:0;padding-top:2px}
+.info-list .k{flex:0 0 76px;color:var(--muted);font-weight:700}
+.info-list a{color:var(--accent-ink);text-decoration:none;font-weight:700}
+.contact-list{display:flex;flex-wrap:wrap;gap:12px}
+.contact-list a{display:inline-flex;align-items:center;min-height:48px;padding:11px 26px;border-radius:999px;
+  border:1px solid var(--line);background:var(--bg);text-decoration:none;font-weight:700;
+  transition:transform .3s var(--ease),background-color .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease)}
+.contact-list a:hover{transform:translateY(-2px)}
+.contact-list a.solid{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
+.contact .meta{color:var(--muted);margin-top:20px;font-size:.9rem}
+footer{border-top:1px solid var(--line);padding:44px 0 56px;text-align:center;color:var(--muted);font-size:.9rem}
+footer .logo{color:var(--ink);font-size:1.25rem}
+footer p{margin:14px auto 0;max-width:38em}
+footer a{display:inline-flex;min-height:36px;align-items:center}
+.bottom-wrap{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;flex-direction:column;gap:10px;
+  padding:0 14px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  pointer-events:none}
+.bottom-wrap.bottom-hidden{display:none}
+.bottom-wrap:not(.bottom-hidden) .bottom-toggle{animation:bottomIn .45s var(--ease)}
+@keyframes bottomIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.bottom-toggle{pointer-events:auto;display:flex;margin-left:auto;align-items:center;gap:8px;
+  min-height:50px;padding:12px 24px;border-radius:999px;border:1px solid var(--btn);
+  background:var(--btn);color:var(--btn-ink);font-family:var(--sans);font-weight:700;font-size:.96rem;
+  cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.22);transition:transform .3s var(--ease),background-color .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease)}
+.bottom-toggle:hover{transform:translateY(-2px)}
+.bottom-toggle .arrow{display:inline-block;transition:transform .45s var(--ease)}
+.bottom-toggle[aria-expanded="true"] .arrow{transform:rotate(180deg)}
+.bottom-collapse{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transform:translateY(18px);
+  transition:grid-template-rows .45s var(--ease),opacity .45s var(--ease),transform .45s var(--ease),visibility 0s linear .45s}
+.bottom-collapse.open{grid-template-rows:1fr;opacity:1;visibility:visible;transform:none;
+  transition:grid-template-rows .45s var(--ease),opacity .45s var(--ease),transform .45s var(--ease),visibility 0s}
+.bottom-bar{pointer-events:auto;display:grid;grid-template-columns:1.3fr 1fr 1fr auto;overflow:hidden;min-height:0;
+  background:var(--surface);border:1px solid var(--line);border-radius:18px;
+  box-shadow:0 14px 34px rgba(0,0,0,.2);
+  transition:background-color .45s var(--ease),border-color .45s var(--ease)}
+.bottom-bar a{display:flex;align-items:center;justify-content:center;min-height:56px;
+  text-decoration:none;font-weight:700;font-size:.96rem;padding:0 6px;text-align:center}
+.bottom-bar a:first-child{background:var(--btn);color:var(--btn-ink)}
+.bottom-close{border:0;border-left:1px solid var(--line);background:transparent;color:var(--muted);
+  font-family:var(--sans);font-size:.88rem;font-weight:700;padding:0 16px;cursor:pointer;min-height:56px}
+@media(min-width:760px){.bottom-wrap{display:none}}
+.reveal.in{animation:rise .9s var(--ease) both;animation-delay:var(--d,0s)}
+@keyframes rise{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+.hero .clip-in{animation:clipRise 1.05s var(--ease) both}
+@keyframes clipRise{from{opacity:0;clip-path:inset(0 0 100% 0);transform:translateY(36px)}to{opacity:1;clip-path:inset(0 0 0 0);transform:none}}
+.hero .rise-1{animation:rise .9s var(--ease) .12s both}
+.hero .rise-2{animation:rise .9s var(--ease) .24s both}
+.hero .rise-3{animation:rise .9s var(--ease) .36s both}
+a:active,button:active{transform:translateY(1px)}
+.dots button:active{transform:scale(1.35)}
+/* Hero 雙視覺:桌機 3D 傾斜 + 反向捲動視差 */
+.hero-visual{perspective:900px;max-width:640px;margin:44px auto 0}
+.hero-stage{position:relative;min-height:300px;transform-style:preserve-3d;transition:transform .35s var(--ease)}
+.visual-main,.visual-sub{position:absolute;border:1px solid var(--line);border-radius:22px;background:var(--surface);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:26px 20px;
+  transition:background-color .45s var(--ease),border-color .45s var(--ease)}
+.visual-main{left:50%;top:0;width:min(340px,72vw);margin-left:min(-170px,-36vw);z-index:1;
+  transform:translateY(var(--par-main,0px))}
+.visual-sub{right:0;bottom:0;width:min(210px,46vw);z-index:2;
+  transform:translateY(var(--par-sub,0px))}
+.visual-main .inner{animation:riseImg 1.1s var(--ease) .15s both;display:flex;flex-direction:column;align-items:center;gap:8px}
+.visual-sub .inner{animation:riseImg 1.1s var(--ease) .4s both;display:flex;flex-direction:column;align-items:center;gap:8px}
+@keyframes riseImg{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+.visual-main svg{width:128px;height:128px}
+.visual-sub svg{width:82px;height:82px}
+.visual-main .vlabel,.visual-sub .vlabel{font-family:var(--latin);font-style:italic;color:var(--accent-ink);font-size:1.02rem}
+.visual-main .vtext,.visual-sub .vtext{font-family:var(--serif);font-weight:700;font-size:1.05rem}
+@media(max-width:560px){.hero-stage{min-height:340px}.visual-sub{right:2px}}
+/* 服務字跑馬燈 */
+.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  background:var(--surface);padding:14px 0;transition:background-color .45s var(--ease),border-color .45s var(--ease)}
+.marquee-track{display:flex;width:max-content}
+.marquee-track.play{animation:slide 36s linear infinite}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee-group{display:flex;align-items:center;gap:34px;padding-right:34px;white-space:nowrap;
+  font-family:var(--serif);font-weight:700;font-size:1.02rem;letter-spacing:.14em}
+.marquee-group .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:0 0 auto}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hoop,.reveal.in,.hero .clip-in,.hero .rise-1,.hero .rise-2,.hero .rise-3,
+  .visual-main .inner,.visual-sub .inner,.marquee-track.play{animation:none!important}
+  .car-track,.bottom-collapse,.bottom-toggle .arrow,.hero-stage,.embed-box iframe,.embed-fallback{transition:none!important}
+  .bottom-wrap:not(.bottom-hidden) .bottom-toggle{animation:none!important}
+  .btn,.svc,.step,.card,.theme-btn,.bottom-toggle,.contact-list a{transition:none!important}
+  .visual-main,.visual-sub{transform:none}
+}
+</style>
+</head>
+<body>
+<div class="preview-strip"><b>預覽版</b>　正式製作時，將換上店家真實照片與真實資料，並與店家逐項確認。</div>
+<div class="wrap">
+  <nav aria-label="主選單">
+    <a class="logo" href="#top">HERMOSO<small>TAIPEI · HANDMADE</small></a>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="#services">服務項目</a>
+        <a href="#works">熱門品項</a>
+        <a href="#order">訂購流程</a>
+        <a href="#contact">聯絡資訊</a>
+      </div>
+      <button type="button" class="theme-btn" id="theme-toggle" aria-pressed="false">深色模式</button>
+    </div>
+  </nav>
+  <header class="hero" id="top">
+    <svg class="hoop" viewBox="0 0 120 120" aria-hidden="true">
+      <circle cx="60" cy="14" r="4" fill="none" stroke="var(--accent)" stroke-width="1.6"/>
+      <circle cx="60" cy="68" r="42" fill="none" stroke="var(--accent)" stroke-width="1.6"/>
+      <circle cx="60" cy="110" r="5" fill="var(--sage)"/>
+    </svg>
+    <h1 class="clip-in">HERMOSO</h1>
+    <p class="meaning">hermoso — beautiful, in Spanish</p>
+    <h2 class="rise-1">美，不分性別。<br>飾品是穿搭最後的靈魂細節。</h2>
+    <p class="lede rise-1">台北手作飾品品牌。耳環、戒指、項鍊與奧剛石，用小預算也能戴出質感——自信，就是最好的搭配。</p>
+    <div class="cats" aria-label="品項">
+      <span>耳環</span><span>戒指</span><span>項鍊</span><span>奧剛石</span><span>手作小物</span><span>婚禮小物</span>
+    </div>
+    <div class="cta-row rise-2">
+      <a class="btn solid" href="https://ig.me/m/hermoso.taiwan" target="_blank" rel="noopener">IG 私訊訂購</a>
+      <a class="btn ghost" href="#works">看熱門品項</a>
+    </div>
+    <p class="hero-note rise-3">Instagram @hermoso.taiwan · 台北</p>
+    <div class="hero-visual" id="hero-visual" aria-hidden="true">
+      <div class="hero-stage" id="hero-stage">
+        <div class="visual-main"><div class="inner">
+          <svg viewBox="0 0 120 120"><circle cx="60" cy="14" r="4" fill="none" stroke="var(--accent)" stroke-width="1.6"/><circle cx="60" cy="68" r="42" fill="none" stroke="var(--accent)" stroke-width="1.6"/><circle cx="60" cy="110" r="5" fill="var(--sage)"/></svg>
+          <span class="vlabel">earrings</span><span class="vtext">耳環 · 日常的亮點</span>
+        </div></div>
+        <div class="visual-sub"><div class="inner">
+          <svg viewBox="0 0 120 120"><circle cx="60" cy="74" r="34" fill="none" stroke="var(--sage)" stroke-width="1.6"/><path d="M46 44 L60 26 L74 44 L60 54 Z" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <span class="vlabel">rings &amp; more</span><span class="vtext">戒指 · 奧剛石</span>
+        </div></div>
+      </div>
+    </div>
+  </header>
+</div>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee-track"><div class="marquee-group"><span>耳環</span><span class="dot"></span><span>戒指</span><span class="dot"></span><span>項鍊</span><span class="dot"></span><span>奧剛石</span><span class="dot"></span><span>手作小物</span><span class="dot"></span><span>婚禮小物</span><span class="dot"></span><span>耳環</span><span class="dot"></span><span>戒指</span><span class="dot"></span><span>項鍊</span><span class="dot"></span><span>奧剛石</span><span class="dot"></span><span>手作小物</span><span class="dot"></span><span>婚禮小物</span><span class="dot"></span><span>耳環</span><span class="dot"></span><span>戒指</span><span class="dot"></span><span>項鍊</span><span class="dot"></span><span>奧剛石</span><span class="dot"></span><span>手作小物</span><span class="dot"></span><span>婚禮小物</span><span class="dot"></span></div></div></div>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="rule"></div>
+      <h2>服務項目</h2>
+      <p>日常配戴的手作飾品，加上送禮與婚禮的手作小物，一次挑好。</p>
+    </div>
+    <div class="svc-grid">
+      <article class="svc reveal">
+        <span class="mark">jewelry</span>
+        <h3>手作飾品，陪你過日常</h3>
+        <p>小小一件，就能點亮整套穿搭。</p>
+        <ul>
+          <li><b>耳環</b> <span>925 銀針，日常款到亮眼款都有</span></li>
+          <li><b>戒指・項鍊</b> <span>細節取勝，疊戴也好看</span></li>
+          <li><b>奧剛石</b> <span>手作能量小物，送禮自用都合適</span></li>
+        </ul>
+        <div class="svc-cta">
+          <a href="https://ig.me/m/hermoso.taiwan" target="_blank" rel="noopener">私訊問款式</a>
+          <a class="ghost" href="#works">看熱門品項</a>
+        </div>
+      </article>
+      <article class="svc reveal" style="--d:.1s">
+        <span class="mark">handmade gifts</span>
+        <h3>手作小物與婚禮小物</h3>
+        <p>把祝福做成可以帶回家的小東西。</p>
+        <ul>
+          <li><b>手工水晶小物</b> <span>聖誕樹等季節手作，附發光木底座</span></li>
+          <li><b>婚禮小物</b> <span>二進小禮、探房禮，檔期請提早聊聊</span></li>
+          <li><b>送禮挑選</b> <span>不知道送什麼，私訊告訴我們送給誰</span></li>
+        </ul>
+        <div class="svc-cta">
+          <a href="https://ig.me/m/hermoso.taiwan" target="_blank" rel="noopener">私訊聊聊需求</a>
+          <a class="ghost" href="#order">看訂購流程</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="works">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <div class="rule"></div>
+      <h2>熱門品項</h2>
+      <p>照片來自 HERMOSO 的 Instagram 公開貼文。左右滑或按箭頭看更多，看到喜歡的款式截圖私訊我們。</p>
+    </div>
+    <div class="carousel reveal" id="carousel" aria-roledescription="輪播" aria-label="熱門品項">
+      <div class="car-viewport" id="car-viewport">
+        <div class="car-track" id="car-track">
+          <div class="slide"><article class="card">
+            <div class="embed-box"><div class="embed-fallback" aria-hidden="true">
+              <svg viewBox="0 0 120 120"><circle cx="60" cy="14" r="4" fill="none" stroke="var(--accent)" stroke-width="1.6"/><circle cx="60" cy="62" r="38" fill="none" stroke="var(--accent)" stroke-width="1.6"/><circle cx="60" cy="100" r="6" fill="none" stroke="var(--sage)" stroke-width="1.6"/><circle cx="48" cy="94" r="4.5" fill="none" stroke="var(--sage)" stroke-width="1.6"/><circle cx="72" cy="94" r="4.5" fill="none" stroke="var(--sage)" stroke-width="1.6"/><circle cx="60" cy="100" r="2.4" fill="var(--accent)"/></svg>
+              <span class="flabel">earrings · No.506</span>
+              <span class="fname">璀璨珠花耳環</span>
+              <p class="fnote">Instagram 照片載入中。若長時間未顯示，請點下方「看原貼文」。</p>
+            </div><iframe src="https://www.instagram.com/p/Db4_qrEgd2C/embed/" title="璀璨珠花耳環 Instagram 貼文" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" loading="lazy" scrolling="no"></iframe></div>
+            <div class="card-body">
+              <h3>璀璨珠花耳環 No.506</h3>
+              <p class="spec">925 銀針 · 珠花綻放的日常亮點，配素色上衣就很有精神。</p>
+              <p class="price">私訊詢問 <small>IG 私訊回覆最快</small></p>
+              <div class="card-actions">
+                <a class="primary" href="https://ig.me/m/hermoso.taiwan" target="_blank" rel="noopener">私訊訂購</a>
+                <a href="https://www.instagram.com/p/Db4_qrEgd2C/" target="_blank" rel="noopener">看原貼文</a>
+              </div>
+            </div>
+          </article></div>
+          <div class="slide"><article class="card">
+            <div class="embed-box"><div class="embed-fallback" aria-hidden="true">
+              <svg viewBox="0 0 120 120"><circle cx="60" cy="14" r="4" fill="none" stroke="var(--accent)" stroke-width="1.6"/><circle cx="60" cy="60" r="36" fill="none" stroke="var(--accent)" stroke-width="1.6"/><path d="M60 72 C48 84 48 98 60 108 C72 98 72 84 60 72 Z M60 78 L60 102" fill="none" stroke="var(--sage)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>
+              <span class="flabel">earrings · No.505</span>
+              <span class="fname">單楓落羽耳環</span>
+              <p class="fnote">Instagram 照片載入中。若長時間未顯示，請點下方「看原貼文」。</p>
+            </div><iframe src="https://www.instagram.com/p/Db4_LcRAVmR/embed/" title="單楓落羽耳環 Instagram 貼文" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" loading="lazy" scrolling="no"></iframe></div>
+            <div class="card-body">
+              <h3>單楓落羽耳環 No.505</h3>
+              <p class="spec">925 銀針 · 一片楓葉的份量，剛好點亮整個造型。</p>
+              <p class="price">私訊詢問 <small>IG 私訊回覆最快</small></p>
+              <div class="card-actions">
+                <a class="primary" href="https://ig.me/m/hermoso.taiwan" target="_blank" rel="noopener">私訊訂購</a>
+                <a href="https://www.instagram.com/p/Db4_LcRAVmR/" target="_blank" rel="noopener">看原貼文</a>
+              </div>
+            </div>
+          </article></div>
+          <div class="slide"><article class="card">
+            <div class="embed-box"><div class="embed-fallback" aria-hidden="true">
+              <svg viewBox="0 0 120 120"><path d="M60 16 L78 48 L68 48 L86 78 L34 78 L52 48 L42 48 Z" fill="none" stroke="var(--sage)" stroke-width="1.6" stroke-linejoin="round"/><path d="M60 78 L60 92 M44 100 L76 100" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round"/><circle cx="60" cy="40" r="2.6" fill="var(--accent)"/><circle cx="52" cy="62" r="2.6" fill="var(--accent)"/><circle cx="68" cy="62" r="2.6" fill="var(--accent)"/></svg>
+              <span class="flabel">handmade crystal</span>
+              <span class="fname">手工水晶聖誕樹</span>
+              <p class="fnote">Instagram 照片載入中。若長時間未顯示，請點下方「看原貼文」。</p>
+            </div><iframe src="https://www.instagram.com/p/Dgt4PEnGiAS/embed/" title="水晶聖誕樹 Instagram 貼文" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" loading="lazy" scrolling="no"></iframe></div>
+            <div class="card-body">
+              <h3>手工水晶聖誕樹</h3>
+              <p class="spec">附發光木底座 · 送禮自用都好，點亮冬天的桌面。</p>
+              <p class="price">小款 NT$1,380 ／ 大款 NT$1,680</p>
+              <div class="card-actions">
+                <a class="primary" href="https://ig.me/m/hermoso.taiwan" target="_blank" rel="noopener">私訊訂購</a>
+                <a href="https://www.instagram.com/p/Dgt4PEnGiAS/" target="_blank" rel="noopener">看原貼文</a>
+              </div>
+            </div>
+          </article></div>
+          <div class="slide"><article class="card">
+            <div class="embed-box"><div class="embed-fallback" aria-hidden="true">
+              <svg viewBox="0 0 120 120"><path d="M22 62 C38 42 66 36 86 50 L100 38 C96 52 96 68 100 82 L86 70 C66 84 38 82 22 62 Z" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linejoin="round"/><circle cx="40" cy="56" r="2.6" fill="var(--sage)"/><path d="M52 48 C58 56 58 64 52 72" fill="none" stroke="var(--sage)" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <span class="flabel">wedding favors</span>
+              <span class="fname">手工水晶小鯉魚 · 婚禮小物</span>
+              <p class="fnote">Instagram 照片載入中。若長時間未顯示，請點下方「看原貼文」。</p>
+            </div><iframe src="https://www.instagram.com/p/DeocO4IgaY9/embed/" title="手工水晶小鯉魚婚禮小物 Instagram 貼文" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" loading="lazy" scrolling="no"></iframe></div>
+            <div class="card-body">
+              <h3>手工水晶小鯉魚 · 婚禮小物</h3>
+              <p class="spec">二進小禮、探房禮 · 把祝福做成可以帶回家的小東西。</p>
+              <p class="price">私訊詢問 <small>婚禮檔期請提早聊聊</small></p>
+              <div class="card-actions">
+                <a class="primary" href="https://ig.me/m/hermoso.taiwan" target="_blank" rel="noopener">私訊訂購</a>
+                <a href="https://www.instagram.com/p/DeocO4IgaY9/" target="_blank" rel="noopener">看原貼文</a>
+              </div>
+            </div>
+          </article></div>
+        </div>
+      </div>
+      <div class="car-controls">
+        <button type="button" class="car-btn" id="car-prev" aria-label="上一個品項">←</button>
+        <div class="dots" id="car-dots" aria-label="品項選擇"></div>
+        <span class="car-count" id="car-count">1 / 4</span>
+        <button type="button" class="car-btn" id="car-next" aria-label="下一個品項">→</button>
+      </div>
+    </div>
+    <p class="photo-note">更多新作都在 Instagram，正式版網站將以店家提供的真實照片重新整理商品。</p>
+  </div>
+</section>
+
+<section class="brand" id="brand">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="rule"></div>
+      <h2>品牌精神</h2>
+      <p>HERMOSO 是西班牙文的「美麗」。我們相信美是一種自信的生活態度，不分性別、不必昂貴。</p>
+    </div>
+    <div class="values">
+      <div class="value reveal">
+        <span class="mark">confidence</span>
+        <h3>自信，就是態度</h3>
+        <p>飾品不是為了取悅誰，而是讓自己走出門時，多一點底氣。</p>
+      </div>
+      <div class="value reveal" style="--d:.1s">
+        <span class="mark">detail</span>
+        <h3>細節，決定質感</h3>
+        <p>一件小小的耳環、一條細鍊，往往就是整套穿搭的靈魂所在。</p>
+      </div>
+      <div class="value reveal" style="--d:.2s">
+        <span class="mark">handmade</span>
+        <h3>小預算，也能講究</h3>
+        <p>手作的溫度加上親切的價格，讓質感成為日常，而不是奢侈。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="order">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="rule"></div>
+      <h2>客製與訂購流程</h2>
+      <p>挑喜歡的款式，用你最順手的方式聯絡我們，四個步驟完成訂購。</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="n">1</div>
+        <h3>挑款截圖私訊</h3>
+        <p>截圖或貼上喜歡的款式連結，IG 私訊回覆最快。</p>
+        <a href="https://ig.me/m/hermoso.taiwan" target="_blank" rel="noopener">開啟 IG 私訊</a>
+      </div>
+      <div class="step reveal" style="--d:.1s">
+        <div class="n">2</div>
+        <h3>確認細節</h3>
+        <p>確認顏色、尺寸、庫存與價格；婚禮小物與大量訂購，先聊檔期與數量。</p>
+      </div>
+      <div class="step reveal" style="--d:.2s">
+        <div class="n">3</div>
+        <h3>下單付款</h3>
+        <p>習慣用蝦皮結帳的朋友，可以直接到賣場選購；也可以私訊完成訂購。</p>
+        <a href="https://shopee.tw/fortunate99?smtt=0.0.9" target="_blank" rel="noopener">前往蝦皮賣場</a>
+      </div>
+      <div class="step reveal" style="--d:.3s">
+        <div class="n">4</div>
+        <h3>包裝寄出</h3>
+        <p>仔細包裝後寄出，收到屬於你的手作飾品。送禮需求也可以先告訴我們。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="rule"></div>
+      <h2>聯絡資訊</h2>
+      <p>台北 · 飾品／耳環／戒指／項鍊／奧剛石／手作</p>
+    </div>
+    <div class="contact-grid">
+      <ul class="info-list reveal">
+        <li><span class="k">店名</span><span>HERMOSO</span></li>
+        <li><span class="k">地區</span><span>台北</span></li>
+        <li><span class="k">電話</span><a href="tel:+886988800862">0988-800-862</a></li>
+        <li><span class="k">Instagram</span><a href="https://www.instagram.com/hermoso.taiwan/" target="_blank" rel="noopener">@hermoso.taiwan</a></li>
+        <li><span class="k">蝦皮</span><a href="https://shopee.tw/fortunate99?smtt=0.0.9" target="_blank" rel="noopener">蝦皮賣場</a></li>
+        <li><span class="k">Email</span><a href="mailto:hermosoaccessory@gmail.com">hermosoaccessory@gmail.com</a></li>
+      </ul>
+      <div class="reveal" style="--d:.1s">
+        <div class="contact-list">
+          <a class="solid" href="https://ig.me/m/hermoso.taiwan" target="_blank" rel="noopener">IG 私訊訂購</a>
+          <a href="https://www.instagram.com/hermoso.taiwan/" target="_blank" rel="noopener">IG 主頁</a>
+          <a href="https://shopee.tw/fortunate99?smtt=0.0.9" target="_blank" rel="noopener">蝦皮賣場</a>
+          <a href="tel:+886988800862">撥打 0988-800-862</a>
+          <a href="mailto:hermosoaccessory@gmail.com">寄 Email</a>
+        </div>
+        <p class="meta">地址與營業時間，將於正式製作時與店家確認後補上。實際款式、材質與價格以私訊確認為準。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="logo">HERMOSO</span>
+    <p>預覽版一頁式網站。正式製作將換上店家真實照片與真實資料；商品照片來自 HERMOSO Instagram 公開貼文，價格以店家回覆為準。</p>
+    <p><a href="https://www.instagram.com/hermoso.taiwan/" target="_blank" rel="noopener">@hermoso.taiwan</a></p>
+  </div>
+</footer>
+
+<div class="bottom-wrap bottom-hidden">
+  <button type="button" class="bottom-toggle" id="bottom-toggle" aria-expanded="false" aria-controls="bottom-collapse">聯絡我們 <span class="arrow" aria-hidden="true">↑</span></button>
+  <div class="bottom-collapse" id="bottom-collapse" hidden>
+  <div class="bottom-bar" id="bottom-bar" aria-label="快速聯絡">
+    <a href="https://ig.me/m/hermoso.taiwan" target="_blank" rel="noopener">IG 私訊訂購</a>
+    <a href="https://shopee.tw/fortunate99?smtt=0.0.9" target="_blank" rel="noopener">蝦皮</a>
+    <a href="tel:+886988800862">打電話</a>
+    <button type="button" class="bottom-close" id="bottom-close">收起</button>
+  </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var themeBtn=document.getElementById('theme-toggle');
+  if(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches){
+    root.setAttribute('data-theme','dark');
+  }
+  function syncThemeBtn(){
+    var dark=root.getAttribute('data-theme')==='dark';
+    themeBtn.textContent=dark?'淺色模式':'深色模式';
+    themeBtn.setAttribute('aria-pressed',dark);
+  }
+  themeBtn.addEventListener('click',function(){
+    root.setAttribute('data-theme',root.getAttribute('data-theme')==='dark'?'light':'dark');
+    syncThemeBtn();
+  });
+  syncThemeBtn();
+
+  var els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
+      });
+    },{threshold:.12});
+    els.forEach(function(el){io.observe(el);});
+  }
+
+  var track=document.getElementById('car-track');
+  var slides=track.children.length;
+  var dotsWrap=document.getElementById('car-dots');
+  var count=document.getElementById('car-count');
+  var idx=0, dots=[];
+  for(var i=0;i<slides;i++){
+    var d=document.createElement('button');
+    d.type='button';
+    d.setAttribute('aria-label','第 '+(i+1)+' 個品項');
+    (function(n){d.addEventListener('click',function(){go(n);});})(i);
+    dotsWrap.appendChild(d);
+    dots.push(d);
+  }
+  function go(n){
+    idx=(n+slides)%slides;
+    track.style.transform='translateX(-'+(idx*100)+'%)';
+    count.textContent=(idx+1)+' / '+slides;
+    dots.forEach(function(d,j){d.setAttribute('aria-current',j===idx?'true':'false');});
+  }
+  document.getElementById('car-prev').addEventListener('click',function(){go(idx-1);});
+  document.getElementById('car-next').addEventListener('click',function(){go(idx+1);});
+  var startX=null;
+  var vp=document.getElementById('car-viewport');
+  vp.addEventListener('touchstart',function(e){startX=e.touches[0].clientX;},{passive:true});
+  vp.addEventListener('touchend',function(e){
+    if(startX===null)return;
+    var dx=e.changedTouches[0].clientX-startX;
+    if(Math.abs(dx)>48)go(idx+(dx<0?1:-1));
+    startX=null;
+  },{passive:true});
+  go(0);
+
+  /* IG 嵌入替代畫面:蓋在 iframe 上;iframe 載入且 Instagram 連得上才淡出。
+     嵌入被擋時 iframe 也會觸發 load,所以另外用小圖探測連通性,連不上就保留替代畫面。 */
+  var igReachable=null,igWaiters=[];
+  var igProbe=new Image();
+  function igSettle(ok){
+    igReachable=ok;
+    igWaiters.splice(0).forEach(function(cb){cb(ok);});
+  }
+  igProbe.onload=function(){igSettle(true);};
+  igProbe.onerror=function(){igSettle(false);};
+  igProbe.src='https://www.instagram.com/favicon.ico?hermoso='+Date.now();
+  document.querySelectorAll('.embed-box iframe').forEach(function(frame){
+    frame.addEventListener('load',function(){
+      var reveal=function(ok){
+        if(ok)frame.parentElement.classList.add('embed-loaded');
+      };
+      if(igReachable===null)igWaiters.push(reveal);
+      else reveal(igReachable);
+    });
+  });
+
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 跑馬燈:複製一份無縫左移;reduced-motion 維持靜態 */
+  var mt=document.getElementById('marquee-track');
+  if(mt && !reduced){
+    var clone=mt.children[0].cloneNode(true);
+    clone.setAttribute('aria-hidden','true');
+    mt.appendChild(clone);
+    mt.classList.add('play');
+  }
+
+  /* Hero 桌機 3D 傾斜:僅 hover:hover + pointer:fine,移出歸零 */
+  var hero=document.querySelector('.hero');
+  var stage=document.getElementById('hero-stage');
+  if(hero && stage && !reduced && window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+    hero.addEventListener('mousemove',function(e){
+      var r=hero.getBoundingClientRect();
+      var x=(e.clientX-r.left)/r.width-.5;
+      var y=(e.clientY-r.top)/r.height-.5;
+      stage.style.transform='perspective(900px) rotateX('+(-y*7).toFixed(2)+'deg) rotateY('+(x*7).toFixed(2)+'deg)';
+    });
+    hero.addEventListener('mouseleave',function(){stage.style.transform='';});
+  }
+
+  /* Hero 雙視覺反向捲動視差:主最多 +84px、副最多 -60px,scrollY 上限 600 */
+  var visual=document.getElementById('hero-visual');
+  if(visual && !reduced){
+    var ticking=false;
+    var onScroll=function(){
+      if(ticking)return;
+      ticking=true;
+      requestAnimationFrame(function(){
+        var y=Math.min(window.scrollY||0,600);
+        visual.style.setProperty('--par-main',(y/600*84).toFixed(1)+'px');
+        visual.style.setProperty('--par-sub',(y/600*-60).toFixed(1)+'px');
+        ticking=false;
+      });
+    };
+    window.addEventListener('scroll',onScroll,{passive:true});
+    onScroll();
+  }
+
+  var toggle=document.getElementById('bottom-toggle');
+  var collapse=document.getElementById('bottom-collapse');
+  var barTimer=null;
+  function setBar(open){
+    toggle.setAttribute('aria-expanded',open);
+    if(barTimer){clearTimeout(barTimer);barTimer=null;}
+    if(open){
+      collapse.hidden=false;
+      requestAnimationFrame(function(){requestAnimationFrame(function(){
+        collapse.classList.add('open');
+      });});
+    }else{
+      collapse.classList.remove('open');
+      barTimer=setTimeout(function(){collapse.hidden=true;},reduced?0:450);
+    }
+  }
+  toggle.addEventListener('click',function(){
+    setBar(!collapse.classList.contains('open'));
+  });
+  document.getElementById('bottom-close').addEventListener('click',function(){setBar(false);});
+
+  /* 手機浮動聯絡鈕:首屏期間隱藏,避免遮住 Hero 按鈕;滑過首屏才出現 */
+  var bottomWrap=document.querySelector('.bottom-wrap');
+  if(bottomWrap && hero){
+    var syncBottom=function(){
+      var pastHero=hero.getBoundingClientRect().bottom<0;
+      bottomWrap.classList.toggle('bottom-hidden',!pastHero);
+      if(!pastHero && collapse.classList.contains('open'))setBar(false);
+    };
+    window.addEventListener('scroll',syncBottom,{passive:true});
+    window.addEventListener('resize',syncBottom);
+    syncBottom();
+  }
+})();
+</script>
+</body>
+</html>
